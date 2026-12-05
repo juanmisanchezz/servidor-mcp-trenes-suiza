@@ -12,8 +12,12 @@ mcp = MCPServer("trenes-suiza")
 
 @mcp.tool()
 async def proximos_trenes(origen: str, destino: str, hora: str ) -> str:
-    """Busca los próximos trenes entre dos estaciones de Suiza con su hora de salida,
-      de llegada, los transbordos y la vía"""
+    """Busca los próximos 3 trenes entre dos estaciones de Suiza y devuelve para cada uno la hora de salida, la vía, la hora de llegada y los transbordos
+
+    origen: estación de salida con su nombre oficial, por ejemplo Küsnacht ZH o Zürich HB
+    destino: estación de llegada con su nombre oficial, por ejemplo Wetzikon ZH
+    hora: hora desde la que buscar, en formato HH:MM de 24 horas, por ejemplo 05:00
+    """
     origen = origen.strip()
     destino = destino.strip()
     if not origen or not destino:
