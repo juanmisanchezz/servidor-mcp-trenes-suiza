@@ -30,7 +30,17 @@ async def proximos_trenes(origen: str, destino: str, hora: str ) -> str:
     if not conexiones:
         return (f"Error: no encuentro trenes de {origen} a {destino} a las {hora}. "
                 "Revisa el nombre de las estaciones, por ejemplo Küsnacht ZH o Zürich HB")
+    lineas = []
+    for conexion in conexiones:
+        salida = conexion["from"]["departure"][11:16]
+        via = conexion["from"]["platform"]
+        llegada = conexion["to"]["arrival"][11:16]
+        transbordos = conexion["transfers"]
+        lineas.append(f"Sale {salida}, via {via}, llega a las {llegada},  {transbordos} transbordos")
 
+    respuesta_final = "\n".join(lineas)
+    return (respuesta_final)
+    
 if __name__ == "__main__":
     logging.info("arrancando por STDIO")
     mcp.run()
